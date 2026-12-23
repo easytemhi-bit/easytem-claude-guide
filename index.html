@@ -790,6 +790,7 @@ const UPD=[
 const RES=[
  /* {t:"자료 이름",x:"한 줄 설명",u:"https://...",team:"펌웨어",d:"2026-12-23"} */
 ];
+notes=UPD.filter(u=>u.k==="공지").map(u=>({id:"u"+u.id,text:u.t+(u.x?"\n"+u.x:""),at:Date.parse(u.d)}));
 const updSeen=()=>+ls("hyo-upd")||0,updNew=()=>UPD.filter(u=>u.id>updSeen());
 const isNewGo=g=>updNew().some(u=>u.go===g);
 function card(t,i){const l=A(t)[i],st=done(t,i)?"done":i===nowIdx(t)?"now":"";return `<button type="button" class="fc ${st}" data-go="${t}${i}">${done(t,i)?`<span class="ic" style="background:var(--pink)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m6 12 4 4 8-9"/></svg></span>`:icon(t,i)}<span class="meta"><span>${i+1}회차</span><span class="st2">${st==="done"?"완료":st==="now"?"오늘":""}</span>${isNewGo(t+i)?'<em class="nb">NEW</em>':""}</span><b>${l.t}</b><span class="ex">${l.d}</span><span class="tags"><em>${l.min}분</em><em>${l.steps.length}단계</em></span></button>`}
